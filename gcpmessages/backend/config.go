@@ -8,15 +8,35 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-type Broker struct {
+type Credentials struct {
 	User     string `yaml:"user"`
 	Password string `yaml:"password"`
-	Host     string `yaml:"host"`
-	Port     string `yaml:"port"`
+}
+
+type ConnectionInfo struct {
+	Host string `yaml:"host"`
+	Port string `yaml:"port"`
+}
+
+type Broker struct {
+	Credentials
+	ConnectionInfo
+}
+
+type Redis struct {
+	Credentials
+	ConnectionInfo
+}
+
+type Postgres struct {
+	Credentials
+	ConnectionInfo
 }
 
 type ServiceConfig struct {
-	Broker Broker `yaml:"broker"`
+	Broker   Broker   `yaml:"broker"`
+	Redis    Redis    `yaml:"redis"`
+	Postgres Postgres `yaml:"postgres"`
 }
 
 func LoadConfig(ctx context.Context) (*ServiceConfig, error) {
