@@ -1,0 +1,72 @@
+{
+    "$id": "config.schema.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Configuration",
+    "type": "object",
+    "required": ["broker"],
+    "properties": {
+        "broker": {
+            "type": "object",
+            "required": ["host"],
+            "properties": {
+                "host": {
+                    "type": "string",
+                    "enum": ["localhost", null],
+                    "description": "The host of the broker"
+                },
+                "user": {
+                    "type": "string",
+                    "default": "guest",
+                    "description": "The user for the broker"
+                },
+                "password": {
+                    "type": "string",
+                    "default": "guest",
+                    "description": "The password for the broker"
+                },
+                "port": {
+                    "type": "integer",
+                    "default": 5672,
+                    "minimum": 0,
+                    "description": "The port for the broker"
+                }
+            }
+        },
+        "redis": {
+            "type": "object",
+            "properties": {
+                "host": {
+                    "type": "string",
+                    "default": "localhost",
+                    "description": "Redis host"
+                },
+                "port": {
+                    "type": "integer",
+                    "default": 6379,
+                    "description": "Redis port"
+                }
+            }
+        },
+        "postgres": {
+            "type": "object",
+            "properties": {
+                "host": {
+                    "type": "string",
+                    "default": "localhost"
+                },
+                "port": {
+                    "type": "integer",
+                    "default": 5432
+                },
+                "user": {
+                    "type": "string",
+                    "default": "postgres"
+                },
+                "password": {
+                    "type": "string",
+                    "default": "postgres"
+                }
+            }
+        }
+    }
+}
